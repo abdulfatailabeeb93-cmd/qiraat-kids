@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>معاً نقرأ | تعليم قراءة العربية للأطفال من الصفر إلى الإتقان</title>
+<meta name="description" content="موقع تعليمي وأنيق يساعد الأطفال على تعلّم قراءة اللغة العربية من الصفر إلى الإتقان: الحروف، أشكالها، الحركات، المقاطع، الكلمات، الجمل، والنصوص — مع ألعاب وتمارين ومتابعة للتقدم.">
+<meta name="theme-color" content="#fbf6ec">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="معاً نقرأ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- حروف طائرة في الخلفية -->
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<!-- الشريط العلوي -->
+<header class="topbar">
+  <div class="top-progress"><i id="topProgress"></i></div>
+  <div class="topbar-inner">
+    <button class="brand" onclick="go('')" aria-label="الصفحة الرئيسية">
+      <span class="brand-mark">ق</span>
+      <span class="brand-text">
+        <b>مَعاً نَقْرَأ</b>
+        <small>تَعْليمُ قِراءَةِ العَرَبِيَّةِ لِلْأَطْفال</small>
+      </span>
+    </button>
+
+    <nav class="nav">
+      <a href="#/">الرئيسِيَّة</a>
+      <a href="#/games">الألْعاب</a>
+      <a href="#/awards">الإنْجَازَات</a>
+      <a href="#/settings">الإِعْدادات</a>
+    </nav>
+
+    <div class="actions">
+      <button class="icon-btn" id="soundToggle" title="تشغيل/إيقاف النطق" aria-label="تشغيل أو إيقاف النطق">🔊</button>
+      <button class="icon-btn theme-toggle" id="themeToggle" title="الوضع الليلي/النهاري" aria-label="تبديل المظهر">
+        <span class="ico moon">🌙</span><span class="ico sun">☀️</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- المحتوى -->
+<main class="wrap" id="app">
+  <section class="view" id="view-home"></section>
+  <section class="view" id="view-stage"></section>
+  <section class="view" id="view-lesson"></section>
+  <section class="view" id="view-games"></section>
+  <section class="view" id="view-awards"></section>
+  <section class="view" id="view-settings"></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="dua">وَقُلْ رَبِّ زِدْنِي عِلْمًا</p>
+    <div class="f-row">
+      <a href="#/">الرئيسِيَّة</a>
+      <a href="#/games">الألْعاب</a>
+      <a href="#/awards">الإنْجَازَات</a>
+      <a href="#/settings">الإِعْدادات</a>
+    </div>
+    <p style="font-size:13px;margin-top:6px">مَوْقِعٌ تَعْليميٌّ مُجّانيٌّ لِلْأَطْفال — التَّقَدُّمُ يُحْفَظُ في مُتَصَحِّحِكَ بِدونِ حِساب.</p>
+  </div>
+</footer>
+
+<!-- نافذة منبثقة -->
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+
+<!-- تنبيه -->
+<div class="toast" id="toast"></div>
+
+<!-- قصاصات -->
+<canvas id="confetti"></canvas>
+
+<script src="js/data.js"></script>
+<script src="js/audio-map.js"></script>
+<script src="js/app.js"></script>
+<script>
+/* تسجيل عامل الخدمة (على الموقع المنشور أو localhost، وليس داخل إطار معاينة) */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http') && window.self === window.top) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "معاً نقرأ — تعليم قراءة العربية للأطفال",
+  "short_name": "معاً نقرأ",
+  "description": "موقع تعليمي أنيق يساعد الأطفال على تعلّم قراءة اللغة العربية من الصفر إلى الإتقان: الحروف وأشكالها، الحركات، المقاطع، الكلمات، الجمل، والنصوص — مع ألعاب وتمارين.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf6ec",
+  "theme_color": "#fbf6ec",
+  "categories": ["education", "kids"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}
